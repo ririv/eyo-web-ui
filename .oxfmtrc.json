@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "singleQuote": true,
+  "jsxSingleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "semi": true,
+  "tabWidth": 2,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./packages/app-ui/src/app.css"
+  },
+  "svelte": {
+    "sortOrder": "options-scripts-markup-styles",
+    "indentScriptAndStyle": true
+  },
+  "ignorePatterns": [
+    "**/*.md",
+    "**/build/**",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/.svelte-check/**",
+    "**/.svelte-kit/**",
+    "**/*.log",
+    ".gemini/**",
+    "temp/**",
+    "packages/app-ui/src/lib/paraglide/**",
+    "packages/agent-ui/src/paraglide/**",
+    "packages/codex-api/src/generated/**"
+  ]
+}

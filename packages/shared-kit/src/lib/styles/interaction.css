@@ -1,0 +1,115 @@
+/*
+ * 命中区扩展。
+ *
+ * 图标按钮的视觉尺寸由设计决定（当前是 32px 或 28px），但手指按不准 32px。
+ * 与其把按钮画大，不如让命中区和视觉尺寸脱钩：视觉保持原样，用一个透明
+ * 伪元素在底下铺满 48px。
+ *
+ * 48px 不是拍脑袋的数字，也不是跟某家规范对齐 —— Apple 的 44pt 和 Material
+ * 的 48dp 换算成物理尺寸都是约 9mm，对应成人指尖 8~10mm 的接触面。它是跟
+ * 手指对齐的结果。
+ *
+ * 只在粗指针设备启用：鼠标和笔本来就点得准，无谓地扩大命中区反而会让紧挨着
+ * 的控件互相盖住。即便在粗指针设备上，若相邻控件间距小于 16px，扩展区仍会
+ * 部分重叠 —— 重叠处后者覆盖前者，但每个控件仍拿到不小于自身宽度的命中区，
+ * 是净改善。
+ */
+.touch-target {
+  position: relative;
+}
+
+/* 只标记独立的文字或单色图标；不能标记同时承载彩色内容的容器。 */
+[data-foreground-hover] {
+  --foreground-hover-color: var(--color-text-primary);
+}
+
+[data-foreground-press] {
+  --foreground-press-color: color-mix(in srgb, var(--color-text-muted) 80%, transparent);
+}
+
+[data-foreground-hover='accent'] {
+  --foreground-hover-color: color-mix(in srgb, var(--color-accent) 72%, var(--color-text-primary));
+}
+
+[data-foreground-press='accent'] {
+  --foreground-press-color: color-mix(in srgb, var(--color-accent) 72%, transparent);
+}
+
+[data-foreground-hover='on-accent'] {
+  --foreground-hover-color: var(--color-primary-button-foreground);
+}
+
+[data-foreground-press='on-accent'] {
+  --foreground-press-color: color-mix(in srgb, var(--color-primary-button-foreground) 78%, transparent);
+}
+
+[data-foreground-hover='danger'] {
+  --foreground-hover-color: color-mix(in srgb, var(--color-danger) 72%, var(--color-text-primary));
+}
+
+[data-foreground-press='danger'] {
+  --foreground-press-color: color-mix(in srgb, var(--color-danger) 72%, transparent);
+}
+
+@media (hover: hover) {
+  [data-foreground-hover]:hover:not([data-foreground-pressed], :disabled, [aria-disabled='true'])
+    :where([data-foreground-tint]) {
+    color: var(--foreground-hover-color);
+  }
+}
+
+[data-foreground-pressed]:not(:disabled, [aria-disabled='true']) :where([data-foreground-tint]) {
+  color: var(--foreground-press-color);
+  transition-duration: 0ms;
+}
+
+/* 长按等待只改变背景内侧的叠色，不引入遮罩节点或滤镜。
+ * 属性与时长由 longPress action 管理；触发后保持最后一帧，松手或取消才还原。
+ */
+[data-long-press-feedback] {
+  animation: long-press-wait var(--long-press-duration) ease-in both;
+}
+
+@keyframes long-press-wait {
+  from {
+    box-shadow: inset 0 0 0 100vmax transparent;
+  }
+  to {
+    box-shadow: inset 0 0 0 100vmax var(--color-surface-active);
+  }
+}
+
+/* 缩放由小控件显式启用，复用 action 提供的动画时长，不影响消息与列表行。 */
+@media (prefers-reduced-motion: no-preference) {
+  [data-long-press-feedback].long-press-scale {
+    animation-name: long-press-wait, long-press-shrink;
+  }
+}
+
+@keyframes long-press-shrink {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-long-press-feedback] {
+    animation: none;
+    box-shadow: inset 0 0 0 100vmax var(--color-surface-active);
+  }
+}
+
+@media (pointer: coarse) {
+  .touch-target::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: max(100%, var(--touch-target-size, 48px));
+    height: max(100%, var(--touch-target-size, 48px));
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@ririv/plugin-image-preview",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./manifest": "./src/manifest.ts",
+    "./viewer": "./src/viewer.ts",
+    "./locale": "./src/locale.ts"
+  },
+  "scripts": {
+    "compile:i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy globalVariable baseLocale"
+  },
+  "dependencies": {
+    "@lucide/svelte": "^1.21.0",
+    "@ririv/app-plugin-runtime": "*",
+    "@ririv/shared-kit": "*",
+    "@ririv/shared-kit-svelte": "*"
+  },
+  "peerDependencies": { "svelte": "^5.56.8" }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+  <defs>
+    <pattern id="stripes" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="40" height="160" fill="#1e3a8a"/>
+      <rect x="40" width="40" height="160" fill="#facc15"/>
+      <rect x="80" width="40" height="160" fill="#15803d"/>
+      <rect x="120" width="40" height="160" fill="#ffffff"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="480" fill="url(#stripes)"/>
+</svg>

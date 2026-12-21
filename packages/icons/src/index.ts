@@ -1,0 +1,32 @@
+/// <reference path="./assets.d.ts" />
+
+export type { IconAsset, IconProps } from './types';
+export { default as SvgIcon } from './SvgIcon.svelte';
+export { interactionActionIconUrls, type InteractionActionIcon } from './interactionActionIcons';
+export { viewportPaneIconUrls } from './viewportPaneIcons';
+export { default as approvalPermissionReadIconUrl } from '../assets/interaction/folder-read.svg?url&no-inline';
+export { default as approvalPermissionWriteIconUrl } from '../assets/interaction/folder-write.svg?url&no-inline';
+export { default as sshIconUrl } from '../assets/chevrons-right-left-offset-24.svg?url&no-inline';
+export { default as contextCompactionIconUrl } from '../assets/context-compaction-16.svg?url&no-inline';
+export { default as cpuAiIconUrl } from '../assets/cpu-ai-24.svg?url&no-inline';
+export { default as folderAddIconUrl } from '../assets/folder-add-24.svg?url&no-inline';
+export { default as listLayoutIconUrl } from '../assets/list-layout-16.svg?url&no-inline';
+export { default as listLinesIconUrl } from '../assets/list-lines-16.svg?url&no-inline';
+export { default as newChatIconUrl } from '../assets/new-chat-18.svg?url&no-inline';
+export { default as panelLayoutIconUrl } from '../assets/panel-layout-16.svg?url&no-inline';
+export { default as sketchPenIconUrl } from '../assets/sketch-pen-24.svg?url&no-inline';
+export { default as slidersIconUrl } from '../assets/sliders-16.svg?url&no-inline';
+export { default as subagentRobotIconUrl } from '../assets/subagent-robot-24.svg?url&no-inline';
+export { default as terminalIconUrl } from '../assets/terminal-14.svg?url&no-inline';
+export { default as linuxIconUrl } from '../assets/linux-24.svg?url&no-inline';
+export { default as windowsIconUrl } from '../assets/windows-24.svg?url&no-inline';
+export { default as appleIconUrl } from '@lobehub/icons-static-svg/icons/apple.svg?url&no-inline';
+export { default as githubIconUrl } from '@lobehub/icons-static-svg/icons/github.svg?url&no-inline';
+export { default as xSocialIconUrl } from '../assets/x-social-24.svg?url&no-inline';
+export { default as anthropicColorIconUrl } from '@lobehub/icons-static-svg/icons/claude-color.svg?url&no-inline';
+export { default as anthropicIconUrl } from '@lobehub/icons-static-svg/icons/anthropic.svg?url&no-inline';
+export { default as deepseekColorIconUrl } from '@lobehub/icons-static-svg/icons/deepseek-color.svg?url&no-inline';
+export { default as deepseekIconUrl } from '@lobehub/icons-static-svg/icons/deepseek.svg?url&no-inline';
+export { default as openaiColorIconUrl } from '@lobehub/icons-static-svg/icons/openai.svg?url&no-inline';
+export { default as openaiIconUrl } from '@lobehub/icons-static-svg/icons/openai.svg?url&no-inline';
+export { default as opencodeIconUrl } from '@lobehub/icons-static-svg/icons/opencode.svg?url&no-inline';

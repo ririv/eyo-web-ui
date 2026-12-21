@@ -1,0 +1,15 @@
+{
+  "name": "@ririv/codex-api",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./jsonrpc": "./src/jsonrpc.ts",
+    "./generated/*": "./src/generated/app-server-protocol/*.ts"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json",
+    "sync:app-server-protocol": "node ./scripts/sync-app-server-protocol-types.mjs"
+  }
+}

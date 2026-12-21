@@ -1,0 +1,31 @@
+/* Portal 浮层位于 body 下，不属于 .app-ui-shell；默认禁选覆盖整份应用文档。 */
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 内容与编辑器显式开放选中，位于 Portal 内时也必须生效。 */
+input,
+textarea,
+[contenteditable='true'],
+.selectable-content {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@media (hover: none) {
+  button,
+  [role='button'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* iOS 会在聚焦小于 16px 的编辑器时放大页面；Portal 内的编辑器也遵循此下限。 */
+@variant max-md {
+  input,
+  textarea,
+  [contenteditable='true'] {
+    font-size: max(16px, 1em);
+  }
+}

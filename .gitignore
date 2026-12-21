@@ -1,0 +1,14 @@
+node_modules
+.DS_Store
+dist
+.env
+.env.*
+temp
+.svelte-check/
+.svelte-kit/
+.playwright-cli/
+.web-ui-generated/
+/packages/app-ui/public/composer-pet/
+/output/
+/packages/app-ui/dist.licenses.json
+/.agents_worklog

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "git_html_preview": "HTML 预览",
+  "git_markdown_preview": "Markdown 预览",
+  "image_preview_disabled": "图片预览插件未启用。",
+  "git_pdf_loading": "正在加载 PDF...",
+  "git_pdf_render_failed": "PDF 预览渲染失败",
+  "git_pdf_page": "第 {page} / {total} 页",
+  "git_retry": "重试",
+  "office_preview_loading": "正在打开文档…",
+  "office_preview_downloading": "正在下载文档…",
+  "office_preview_disabled": "Office 预览插件未启用。",
+  "office_preview_failed": "无法预览此文档。",
+  "office_preview_limit": "文档过大，无法在应用内预览。",
+  "office_preview_sheet": "工作表",
+  "office_preview_page": "第 {page} / {total} 页",
+  "git_preview_unsupported": "当前文件类型暂不支持实时预览。",
+  "git_csv_rows": "{count} 行",
+  "git_csv_cols": "{count} 列",
+  "git_csv_table_view": "表格视图",
+  "git_csv_card_view": "卡片视图",
+  "git_csv_empty": "内容为空"
+}

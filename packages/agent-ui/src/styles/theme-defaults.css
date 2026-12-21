@@ -1,0 +1,162 @@
+/*
+ * agent-ui 主题变量默认值，由 src/theme/tokens.ts 注册表生成并由测试校验一致。
+ * 使用 :where() 保持零优先级，宿主主题运行时写入的值总能覆盖这里。
+ */
+:where(:root) {
+  /* Chat Typography */
+  --chat-body-font-size: 1rem;
+  --chat-body-line-height: 26px;
+  --color-chat-agent-turn-mask: color-mix(in srgb, var(--color-surface-base) 35%, transparent);
+  --chat-flow-gap: var(--chat-body-font-size);
+  --chat-agent-event-font-size: 0.75rem;
+  --chat-agent-event-line-height: 22px;
+  --chat-code-font-size: 0.875rem;
+  --chat-code-line-height: 1.5;
+  --chat-caption-font-size: 10px;
+  --color-chat-markdown-body: var(--color-text-primary);
+  --chat-markdown-flow-gap: 0.75em;
+  --chat-markdown-contained-gap: var(--chat-markdown-flow-gap);
+  --color-chat-markdown-heading: var(--color-text-primary);
+  --chat-markdown-heading-font-weight: 700;
+  --chat-markdown-heading-line-height: 1.25;
+  --chat-markdown-h1-font-size: 2.25em;
+  --chat-markdown-h2-font-size: 1.5em;
+  --chat-markdown-h3-font-size: 1.25em;
+  --chat-markdown-h4-font-size: 1em;
+  --chat-markdown-h5-font-size: 0.875em;
+  --chat-markdown-h6-font-size: 0.85em;
+  --chat-markdown-heading-large-margin-block: 1.25em 0.625em;
+  --chat-markdown-heading-small-margin-block: 1em 0.5em;
+  --color-chat-markdown-strong: var(--color-text-primary);
+  --chat-markdown-strong-font-weight: 600;
+  --chat-markdown-list-padding-inline-start: 1.45em;
+  --chat-markdown-list-item-gap: 0.375em;
+  --color-chat-markdown-list-marker: var(--color-text-secondary);
+  --color-chat-markdown-blockquote: var(--color-text-secondary);
+  --color-chat-markdown-blockquote-border: var(--color-border-strong);
+  --chat-markdown-blockquote-border-width: 0.25rem;
+  --chat-markdown-blockquote-padding-inline-start: 0.85em;
+  --chat-markdown-blockquote-font-style: normal;
+  --chat-markdown-blockquote-font-weight: 400;
+  --color-chat-markdown-link: #2563eb;
+  --color-chat-markdown-link-hover: #1d4ed8;
+  --chat-markdown-link-font-weight: 500;
+  --chat-markdown-link-decoration: none;
+  --chat-markdown-link-hover-decoration: none;
+  --color-chat-markdown-inline-code: var(--color-code-foreground);
+  --chat-markdown-inline-code-opacity: 70%;
+  --color-chat-markdown-inline-code-background: color-mix(
+    in srgb,
+    var(--color-code-background) var(--chat-markdown-inline-code-opacity),
+    transparent
+  );
+  --chat-markdown-inline-code-backdrop-filter: none;
+  --chat-markdown-inline-code-font-size: 0.92em;
+  --chat-markdown-inline-code-font-weight: 400;
+  --chat-markdown-inline-code-radius: 0.25rem;
+  --chat-markdown-inline-code-padding: 0.125em 0.25em;
+  --chat-markdown-table-font-size: 0.875rem;
+  --color-chat-markdown-table-border: var(--color-border-subtle);
+  --color-chat-markdown-table-header-background: var(--color-surface-translucent);
+  --chat-markdown-table-header-font-weight: 600;
+  --chat-markdown-table-cell-padding: 0.5rem 0.75rem;
+  --color-chat-markdown-rule: var(--color-border-subtle);
+
+  /* Chat Event Theme */
+  --color-chat-event-title: #4b5563;
+  --color-chat-retry: #bf4048;
+  --color-chat-event-detail: #4b5563;
+  --color-chat-event-detail-surface-base: #f1f4f7;
+  --chat-event-detail-surface-opacity: 65%;
+  --color-chat-event-detail-surface: color-mix(
+    in srgb,
+    var(--color-chat-event-detail-surface-base) var(--chat-event-detail-surface-opacity),
+    transparent
+  );
+  --chat-event-detail-surface-backdrop-filter: none;
+  --color-chat-event-detail-surface-border: transparent;
+  --color-chat-event-detail-divider: rgb(15 23 42 / 0.06);
+  --color-chat-event-meta: #9ca3af;
+  /* 默认图标与标题同色；事件主题仍可按类别指定图标颜色。 */
+  --color-chat-event-exec: var(--color-chat-event-title);
+  --color-chat-event-file: var(--color-chat-event-title);
+  --color-chat-event-web: var(--color-chat-event-title);
+  --color-chat-event-mcp: var(--color-chat-event-title);
+  --color-chat-event-client-tool: var(--color-chat-event-title);
+  --color-chat-event-client-browser: var(--color-chat-event-client-tool);
+  --color-chat-event-client-device: var(--color-chat-event-client-tool);
+  --color-chat-event-client-display: var(--color-chat-event-client-tool);
+  --color-chat-event-client-development: var(--color-chat-event-client-tool);
+  --color-chat-event-collab: var(--color-chat-event-title);
+  --color-chat-event-hook: var(--color-chat-event-title);
+  --color-chat-event-plan: var(--color-chat-event-title);
+  --color-chat-event-reasoning: var(--color-chat-event-title);
+  --color-chat-event-question: var(--color-chat-event-title);
+  --color-chat-event-image: var(--color-chat-event-title);
+  --color-chat-event-wait: var(--color-chat-event-title);
+
+  /* Code Theme */
+  --color-code-background: #f9fafb;
+  --code-block-surface-opacity: 70%;
+  --color-code-block-surface: color-mix(
+    in srgb,
+    var(--color-code-background) var(--code-block-surface-opacity),
+    transparent
+  );
+  --color-code-block-surface-border: rgb(15 23 42 / 0.05);
+  --code-block-surface-backdrop-filter: none;
+  --color-code-foreground: #343a40;
+  --color-code-comment: #868e96;
+  --color-code-punctuation: #495057;
+  --color-code-keyword: #d6336c;
+  --color-code-string: #2f9e44;
+  --color-code-title: #6741d9;
+  --color-code-variable: #e8590c;
+  --color-code-literal: #1c7ed6;
+  --color-code-builtin: #1c7ed6;
+  --color-code-meta: #1971c2;
+  --color-code-meta-string: #2b8a3e;
+  --color-code-selector: #d6336c;
+  --color-code-section: #1971c2;
+  --color-code-bullet: #e8590c;
+  --color-code-addition: #2b8a3e;
+  --color-code-addition-background: #ebfbee;
+  --color-code-deletion: #c92a2a;
+  --color-code-deletion-background: #fff5f5;
+}
+
+:where(.dark) {
+  /* Chat Typography */
+  --color-chat-markdown-link: #60a5fa;
+  --color-chat-markdown-link-hover: #93c5fd;
+
+  /* Chat Event Theme */
+  --color-chat-event-title: #c8ced8;
+  --color-chat-retry: #f2757b;
+  --color-chat-event-detail: #d1d5db;
+  --color-chat-event-detail-surface-base: #232323;
+  --color-chat-event-detail-divider: rgb(255 255 255 / 0.06);
+  --color-chat-event-meta: #6b7280;
+
+  /* Code Theme */
+  --color-code-background: #1e1e1e;
+  --color-code-block-surface-border: rgb(255 255 255 / 0.05);
+  --color-code-foreground: #c9d1d9;
+  --color-code-comment: #adb5bd;
+  --color-code-punctuation: #ced4da;
+  --color-code-keyword: #faa2c1;
+  --color-code-string: #69db7c;
+  --color-code-title: #b197fc;
+  --color-code-variable: #ffa94d;
+  --color-code-literal: #4dabf7;
+  --color-code-builtin: #4dabf7;
+  --color-code-meta: #74c0fc;
+  --color-code-meta-string: #8ce99a;
+  --color-code-selector: #faa2c1;
+  --color-code-section: #74c0fc;
+  --color-code-bullet: #ffa94d;
+  --color-code-addition: #8ce99a;
+  --color-code-addition-background: rgba(105, 219, 124, 0.1);
+  --color-code-deletion: #ff8787;
+  --color-code-deletion-background: rgba(255, 107, 107, 0.1);
+}

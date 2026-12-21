@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <!--
+      maximum-scale + user-scalable=no 关掉浏览器对页面的整体缩放（捏合、双击、
+      以及 iOS 聚焦小字号输入框时的自动放大），这些都是明显的「网页感」。
+      WKWebView 默认 ignoresViewportScaleLimits = false，会尊重这里的限制。
+      放大文字请走应用内的字号设置，不要依赖浏览器缩放。
+    -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Eyo</title>
+    <script src="/web-ui-theme-host.js"></script>
+    <script>
+      // 这段要在首帧前同步跑完（否则暗色模式会先闪一下白），没法 import 常量。
+      // key 必须与 src/lib/storageKeys.ts 一致；首帧记录的结构见 src/lib/theme/appThemeFirstPaint.ts。
+      (() => {
+        const root = document.documentElement;
+        const native = window.WebUiThemeHost;
+        const preference = native
+          ? native.schemePreference
+          : (localStorage.getItem('app.appearance.scheme') ?? 'system');
+        // 偏好损坏时由运行时进入外观恢复界面。
+        if (!['system', 'light', 'dark'].includes(preference)) return;
+        const dark = native
+          ? native.scheme === 'dark'
+          : preference === 'dark' ||
+            (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.classList.toggle('dark', dark);
+
+        const raw = localStorage.getItem('app.appearance.firstPaint');
+        if (raw === null) return;
+        const validTokens = (tokens) =>
+          tokens !== null && typeof tokens === 'object' && !Array.isArray(tokens) &&
+          Object.entries(tokens).every(([name, value]) => name.startsWith('--') && typeof value === 'string');
+        let cache;
+        try {
+          cache = JSON.parse(raw);
+        } catch {
+          localStorage.removeItem('app.appearance.firstPaint');
+          return;
+        }
+        if (!Array.isArray(cache?.themes) || !validTokens(cache.light) || !validTokens(cache.dark)) {
+          localStorage.removeItem('app.appearance.firstPaint');
+          return;
+        }
+        const themes = localStorage.getItem('app.appearance.themes') ?? '[]';
+        if (JSON.stringify(cache.themes) !== themes) return;
+
+        // 仅在运行时接管前使用，不写入会压过后续样式表的行内变量。
+        const style = document.createElement('style');
+        style.id = 'theme-first-paint';
+        style.textContent = dark ? ':root.dark {}' : ':root:not(.dark) {}';
+        document.head.append(style);
+        const rule = style.sheet.cssRules[0];
+        for (const [name, value] of Object.entries(dark ? cache.dark : cache.light)) {
+          rule.style.setProperty(name, value);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "@ririv/plugin-file-preview",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./locale": "./src/locale.ts",
+    "./manifest": "./src/manifest.ts",
+    "./betteroffice": "./src/betteroffice/plugin.ts",
+    "./betteroffice-manifest": "./src/betteroffice/manifest.ts",
+    "./viewer": "./src/components/FilePreview.svelte"
+  },
+  "scripts": {
+    "compile:i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide --strategy globalVariable baseLocale"
+  },
+  "dependencies": {
+    "@betteroffice/docx": "0.6.1",
+    "@betteroffice/fonts": "0.5.0",
+    "@betteroffice/fonts-cjk": "0.5.0",
+    "@betteroffice/pptx": "0.6.1",
+    "@betteroffice/xlsx": "0.6.1",
+    "@lucide/svelte": "^1.21.0",
+    "@ririv/app-plugin-runtime": "*",
+    "@ririv/shared-kit": "*",
+    "@ririv/shared-kit-svelte": "*",
+    "fflate": "^0.8.4",
+    "marked": "^18.0.5",
+    "papaparse": "^5.5.4",
+    "pdfjs-dist": "^6.0.227",
+    "plyr": "^3.8.4"
+  },
+  "devDependencies": { "@types/papaparse": "^5.5.2" },
+  "peerDependencies": { "svelte": "^5.56.8" }
+}

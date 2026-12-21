@@ -1,0 +1,4 @@
+html.agent-viewport-overlay,
+body.agent-viewport-overlay {
+  background: transparent !important;
+}

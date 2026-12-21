@@ -1,0 +1,80 @@
+.chat-agent-turn-footer-controls {
+  --chat-footer-control-icon-size: var(--chat-body-font-size);
+  --copy-button-height: var(--chat-body-line-height);
+  --copy-button-icon-size: var(--chat-footer-control-icon-size);
+  --copy-button-color: var(--color-text-tertiary);
+  min-height: var(--chat-body-line-height);
+  line-height: var(--chat-body-line-height);
+}
+
+.chat-agent-turn-footer-artifacts {
+  line-height: var(--chat-agent-event-line-height);
+}
+
+.chat-agent-turn-footer-artifacts-label,
+.chat-agent-turn-footer-artifact {
+  height: var(--chat-agent-event-line-height);
+}
+
+.chat-agent-turn-footer-controls :where(svg) {
+  width: var(--chat-footer-control-icon-size);
+  height: var(--chat-footer-control-icon-size);
+}
+
+.chat-flow-section {
+  gap: var(--chat-flow-gap);
+}
+
+.chat-flow-section-no-agent-content {
+  row-gap: 0;
+}
+
+/* 空轮次的行前距由运行提示占有，随提示一起进退场，不挂在外层列表上。 */
+.chat-flow-sections > .chat-flow-section + .chat-flow-section:not(.chat-flow-section-status-only) {
+  margin-block-start: var(--chat-flow-gap);
+}
+
+.chat-flow-sections,
+.chat-flow-section,
+.chat-agent-turn,
+.chat-agent-turn-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+/* 行前间距要计入新行的测量高度。若设为过程容器的 gap，批量入场时会先一次性撑开间距。 */
+.chat-agent-turn-process > .chat-flow-item {
+  /* 整批推入时只压缩可见外框，不能压扁逐行排版。 */
+  flex-shrink: 0;
+}
+
+.chat-agent-turn-process > .chat-flow-item + .chat-flow-item > .chat-flow-item-content {
+  padding-block-start: var(--chat-flow-gap);
+}
+
+.chat-agent-turn-running-spacer {
+  height: var(--chat-flow-gap);
+}
+
+.chat-body-text {
+  font-size: var(--chat-body-font-size);
+  line-height: var(--chat-body-line-height);
+}
+
+.chat-code-text {
+  font-size: var(--chat-code-font-size);
+  line-height: var(--chat-code-line-height);
+}
+
+.chat-agent-event-row {
+  line-height: var(--chat-agent-event-line-height);
+}
+
+.chat-agent-event-text {
+  font-size: var(--chat-agent-event-font-size);
+}
+
+.chat-caption-text {
+  font-size: var(--chat-caption-font-size);
+}

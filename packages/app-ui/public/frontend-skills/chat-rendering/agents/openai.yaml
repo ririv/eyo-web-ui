@@ -1,0 +1,3 @@
+interface:
+  display_name: "Chat Rendering"
+  short_description: "Format chat with math, charts, diagrams, and previews."

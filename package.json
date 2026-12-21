@@ -1,0 +1,49 @@
+{
+  "name": "ririv-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:app": "npm run dev -w @ririv/app-ui",
+    "compile:i18n": "npm run compile:i18n -w @ririv/app-ui -w @ririv/agent-ui -w @ririv/plugin-file-preview -w @ririv/plugin-image-preview",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint . && eslint \"**/*.svelte\"",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@inlang/paraglide-js": "^2.20.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.0",
+    "@tailwindcss/vite": "^4.3.1",
+    "@tsconfig/svelte": "^5.0.8",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^9.39.4",
+    "eslint-plugin-svelte": "^3.22.0",
+    "fake-indexeddb": "^6.2.5",
+    "globals": "^17.7.0",
+    "jsdom": "^30.0.1",
+    "oxfmt": "^0.67.0",
+    "oxlint": "^1.71.0",
+    "oxlint-tsgolint": "^7.0.2001",
+    "svelte": "^5.56.8",
+    "svelte-check": "^4.7.5",
+    "tailwindcss": "^4.3.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0",
+    "vite": "^8.1.0",
+    "vitest": "^4.1.9"
+  },
+  "overrides": {
+    "@tailwindcss/vite": {
+      "vite": "$vite"
+    },
+    "@sveltejs/vite-plugin-svelte": {
+      "vite": "$vite"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.21.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "image_viewer_close": "关闭图像查看器",
+  "image_viewer_image_alt": "图像",
+  "image_viewer_rotate_left": "向左旋转",
+  "image_viewer_rotate_right": "向右旋转",
+  "image_viewer_zoom_in": "放大",
+  "image_viewer_zoom_out": "缩小",
+  "image_viewer_actual_size": "原尺寸（1:1）",
+  "image_viewer_reset": "重置视图",
+  "image_viewer_load_failed": "无法加载图片。"
+}

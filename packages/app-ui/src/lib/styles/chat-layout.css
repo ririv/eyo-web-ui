@@ -1,0 +1,61 @@
+.chat-layout-gutter {
+  --chat-layout-gutter-size: 1rem;
+
+  padding-inline: var(--chat-layout-gutter-size);
+}
+
+.messages-viewport {
+  container: chat-reading-pane / inline-size;
+}
+
+/* 宽卡片突破正文列，但留在聊天面板的内边距以内；只重排原有 iframe。 */
+@container chat-reading-pane (inline-size > 0px) {
+  .managed-message-body [data-interactive-preview-mode='wide'] {
+    --interactive-preview-inline-size: min(100cqi, 1024px);
+
+    inline-size: var(--interactive-preview-inline-size);
+    margin-inline: calc((100% - var(--interactive-preview-inline-size)) / 2);
+  }
+}
+
+.chat-floating-controls {
+  /* 任务轨道底色不随标题栏控件的主题覆盖改变。 */
+  --chat-header-control-fill: color-mix(in srgb, var(--color-composer-background) 66.5%, transparent);
+}
+
+@utility chat-header-control-backdrop {
+  position: relative;
+  background-color: var(--color-header-background);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-header-background);
+      background-image: linear-gradient(var(--color-surface-hover), var(--color-surface-hover));
+    }
+  }
+
+  &:is([aria-expanded='true'], [aria-pressed='true']) {
+    background-image: linear-gradient(var(--color-surface-selected), var(--color-surface-selected));
+  }
+
+  /* 只模糊控件背后的内容，图标和标题覆盖在模糊层上方。 */
+  &::before {
+    --chat-header-control-blur-mask: linear-gradient(to bottom, #000 30%, transparent 100%);
+
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    -webkit-backdrop-filter: var(--header-backdrop-filter);
+    backdrop-filter: var(--header-backdrop-filter);
+    -webkit-mask-image: var(--chat-header-control-blur-mask);
+    mask-image: var(--chat-header-control-blur-mask);
+  }
+
+  & > * {
+    position: relative;
+    z-index: 1;
+  }
+}

@@ -1,0 +1,44 @@
+@layer components {
+  .app-popover-list {
+    --app-list-inset: 0.5rem;
+    --app-list-row-height: 2rem;
+    --app-list-row-padding: 0.25rem;
+    --app-list-row-font: 13px;
+    --app-list-row-leading: initial;
+    --app-list-note-padding: 0.25rem;
+    --app-list-note-font: 11px;
+    --app-list-note-leading: 1rem;
+  }
+
+  .app-sheet-list,
+  .app-form-list {
+    --app-list-inset: 0.75rem;
+    --app-list-row-height: 3rem;
+    --app-list-row-padding: 0.625rem;
+    --app-list-row-font: var(--text-sm);
+    --app-list-row-leading: var(--text-sm--line-height);
+    --app-list-note-padding: 0.375rem;
+    --app-list-note-font: 13px;
+    --app-list-note-leading: 1.25rem;
+  }
+
+  /* 分组标题、说明和选项共用容器的左边界。普通操作菜单不使用这些样式。 */
+  .app-list-inset,
+  .app-list-row,
+  .app-list-note {
+    padding-inline: var(--app-list-inset);
+  }
+
+  .app-list-row {
+    min-height: var(--app-list-row-height);
+    padding-block: var(--app-list-row-padding);
+    font-size: var(--app-list-row-font);
+    line-height: var(--app-list-row-leading, inherit);
+  }
+
+  .app-list-note {
+    padding-block: var(--app-list-note-padding);
+    font-size: var(--app-list-note-font);
+    line-height: var(--app-list-note-leading);
+  }
+}

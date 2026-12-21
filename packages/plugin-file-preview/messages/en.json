@@ -1,0 +1,23 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "git_html_preview": "HTML preview",
+  "git_markdown_preview": "Markdown preview",
+  "image_preview_disabled": "The image preview plugin is disabled.",
+  "git_pdf_loading": "Loading PDF...",
+  "git_pdf_render_failed": "Failed to render PDF preview",
+  "git_pdf_page": "Page {page} / {total}",
+  "git_retry": "Retry",
+  "office_preview_loading": "Opening document…",
+  "office_preview_downloading": "Downloading document…",
+  "office_preview_disabled": "The Office preview plugin is disabled.",
+  "office_preview_failed": "This document could not be previewed.",
+  "office_preview_limit": "This document is too large to preview in the app.",
+  "office_preview_sheet": "Worksheet",
+  "office_preview_page": "Page {page} of {total}",
+  "git_preview_unsupported": "Live preview isn't available for this file type.",
+  "git_csv_rows": "{count} rows",
+  "git_csv_cols": "{count} cols",
+  "git_csv_table_view": "Table view",
+  "git_csv_card_view": "Card view",
+  "git_csv_empty": "Empty or no content"
+}

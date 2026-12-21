@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+@import '../../shared-kit/src/lib/styles/demo-palette.css';
+/* 视口断点由 responsiveTheme 构建插件注入，与宿主应用保持一致。 */
+@import '../src/styles.css';
+@import '../../shared-kit/src/lib/styles/interaction.css';
+@source "../src";
+@source "../../shared-kit-svelte/src";
+@source "../../shared-kit/src";
+@source "../../plugin-image-preview/src";
+@plugin "@tailwindcss/typography";
+
+@variant dark (&:where(.dark, .dark *));
+@variant can-hover (@media (hover: hover));
+
+/*
+ * 演示宿主提供的基础语义变量。agent-ui 组件依赖这些变量，真实宿主应由自己的
+ * 设计系统或主题运行时提供；这里给出一份最小可用的浅色与深色取值。
+ */
+@theme {
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #fcfcfd;
+  --color-bg-tertiary: var(--color-gray-100);
+  --color-border-primary: var(--color-gray-100);
+  --color-user-message-background: rgb(237 239 242 / 0.65);
+  --color-accent: var(--color-violet-500);
+  --color-accent-soft: color-mix(in srgb, var(--color-violet-500) 8%, transparent);
+  --color-primary-button-foreground: #ffffff;
+  --color-danger: #dc2626;
+  --color-warning: #d97706;
+  --color-success: #16a34a;
+  --color-info: #2563eb;
+  --radius-control: 10px;
+  --radius-list-row: 12px;
+  --radius-card: 18px;
+  --radius-menu: 12px;
+  --radius-menu-item: calc(var(--radius-menu) - var(--menu-inset));
+  --radius-popover: 16px;
+  --radius-composer: 18px;
+  --shadow-app-control: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-app-popover:
+    0 6px 16px -4px rgba(15, 23, 42, 0.12), 0 1px 3px -1px rgba(15, 23, 42, 0.08);
+  --shadow-app-sheet: 0 20px 56px -28px rgba(15, 23, 42, 0.46);
+}
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+
+  --accent: var(--color-accent);
+  --glass-surface-background: color-mix(in srgb, var(--color-surface-input) 38%, transparent);
+  --glass-surface-backdrop-filter: blur(12px) saturate(150%);
+  --color-composer-background: var(--glass-surface-background);
+  --composer-backdrop-filter: var(--glass-surface-backdrop-filter);
+  --color-scrollbar-thumb: color-mix(in srgb, var(--color-text-muted) 24%, transparent);
+  --color-scrollbar-thumb-hover: color-mix(in srgb, var(--color-text-muted) 46%, transparent);
+  --menu-inset: 0.25rem;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --app-scrollbar-size: 4px;
+  --app-header-height: 3rem;
+  --app-composer-safe-bottom: env(safe-area-inset-bottom);
+  --app-task-track-height: 2rem;
+  --app-task-track-fade: 1.5rem;
+}
+
+.dark {
+  --color-bg-primary: #121212;
+  --color-bg-secondary: #212226;
+  --color-bg-tertiary: #2a2b2f;
+  --color-border-primary: #313235;
+  --color-user-message-background: rgb(53 55 61 / 0.65);
+  --color-accent: var(--color-violet-400);
+  --color-accent-soft: color-mix(in srgb, var(--color-violet-400) 12%, transparent);
+  --color-primary-button-foreground: #1a1b1e;
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+  --color-success: #4ade80;
+  --color-info: #60a5fa;
+  --shadow-app-control: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-app-popover: 0 6px 16px -4px rgba(0, 0, 0, 0.45), 0 1px 3px -1px rgba(0, 0, 0, 0.25);
+  --shadow-app-sheet: 0 20px 56px -28px rgba(0, 0, 0, 0.82);
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+}
+
+.selectable-content {
+  user-select: text;
+}

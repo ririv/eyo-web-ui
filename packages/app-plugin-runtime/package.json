@@ -1,0 +1,14 @@
+{
+  "name": "@ririv/app-plugin-runtime",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@ririv/agent-plugin-package": "*",
+    "@ririv/app-plugin-protocol": "*",
+    "@ririv/shared-kit": "*",
+    "@ririv/theme-runtime": "*",
+    "@deepseek-ai/cordis": "4.1.0"
+  }
+}

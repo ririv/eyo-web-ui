@@ -1,0 +1,49 @@
+{
+  "name": "@ririv/app-ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:android": "adb reverse tcp:5173 tcp:5173 && vite",
+    "build": "vite build",
+    "build:local-app": "vite build --mode local-app",
+    "preview": "vite preview",
+    "compile:i18n": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --strategy baseLocale",
+    "precheck": "npm run compile:i18n -w @ririv/app-ui -w @ririv/agent-ui -w @ririv/plugin-file-preview -w @ririv/plugin-image-preview && node -e \"require('node:fs').rmSync('.svelte-check', { recursive: true, force: true })\"",
+    "check": "svelte-check --tsgo --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/node": "^26.0.1",
+    "autoprefixer": "^10.5.2",
+    "postcss": "^8.5.15"
+  },
+  "dependencies": {
+    "@lexical/history": "^0.45.0",
+    "@lexical/html": "^0.45.0",
+    "@lexical/rich-text": "^0.45.0",
+    "@lexical/selection": "^0.45.0",
+    "@lexical/utils": "^0.45.0",
+    "@lucide/svelte": "^1.75.0",
+    "@ririv/agent-ui": "*",
+    "@ririv/app-plugin-runtime": "*",
+    "@ririv/codex-api": "*",
+    "@ririv/codex-api-adapter": "*",
+    "@ririv/icons": "*",
+    "@ririv/plugin-background-image": "*",
+    "@ririv/plugin-colorful-events": "*",
+    "@ririv/plugin-colorful-task-pills": "*",
+    "@ririv/plugin-dictionary": "*",
+    "@ririv/plugin-file-preview": "*",
+    "@ririv/plugin-image-preview": "*",
+    "@ririv/shared-kit": "*",
+    "@ririv/shared-kit-svelte": "*",
+    "@ririv/sketch-ui": "*",
+    "@ririv/theme-runtime": "*",
+    "@types/marked": "^5.0.2",
+    "lexical": "^0.45.0",
+    "marked": "^18.0.5",
+    "yaml": "^2.8.3"
+  }
+}

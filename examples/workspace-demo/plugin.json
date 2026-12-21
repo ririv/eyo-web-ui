@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "workspace-demo",
+  "version": "1.0.0",
+  "description": "完整示例：两个工作区 Skill、两个只读 MCP 服务，以及一张可选用的应用背景。",
+  "author": { "name": "Demo Studio" },
+  "extensions": {
+    "io.github.ririv.app": {
+      "ui": [
+        { "slot": "shell.background", "type": "image", "asset": "./background.jpg" }
+      ]
+    }
+  }
+}

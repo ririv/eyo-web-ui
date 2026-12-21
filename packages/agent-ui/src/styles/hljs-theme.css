@@ -1,0 +1,106 @@
+/* Highlight.js Default (Light) */
+.hljs {
+  background: transparent;
+  color: var(--color-code-foreground);
+}
+
+.hljs-comment {
+  color: var(--color-code-comment);
+}
+
+.hljs-tag,
+.hljs-punctuation {
+  color: var(--color-code-punctuation);
+}
+
+.hljs-tag .hljs-name,
+.hljs-tag .hljs-attr {
+  color: var(--color-code-foreground);
+}
+
+.hljs-keyword,
+.hljs-attribute,
+.hljs-selector-tag,
+.hljs-meta .hljs-keyword,
+.hljs-doctag,
+.hljs-name {
+  color: var(--color-code-keyword);
+  font-weight: bold;
+}
+
+.hljs-string,
+.hljs-quote,
+.hljs-template-tag {
+  color: var(--color-code-string);
+}
+
+.hljs-number,
+.hljs-literal {
+  color: var(--color-code-literal);
+}
+
+.hljs-type,
+.hljs-built_in {
+  color: var(--color-code-builtin);
+}
+
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
+  color: var(--color-code-selector);
+}
+
+.hljs-title {
+  color: var(--color-code-title);
+  font-weight: bold;
+}
+
+.hljs-section {
+  color: var(--color-code-section);
+  font-weight: bold;
+}
+
+.hljs-regexp,
+.hljs-symbol,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-link,
+.hljs-operator {
+  color: var(--color-code-variable);
+}
+
+.hljs-bullet,
+.hljs-code {
+  color: var(--color-code-builtin);
+}
+
+.hljs-meta {
+  color: var(--color-code-meta);
+}
+
+.hljs-meta .hljs-string {
+  color: var(--color-code-meta-string);
+}
+
+.hljs-bullet {
+  color: var(--color-code-bullet);
+}
+
+.hljs-addition {
+  color: var(--color-code-addition);
+  background-color: var(--color-code-addition-background);
+}
+
+.hljs-deletion {
+  color: var(--color-code-deletion);
+  background-color: var(--color-code-deletion-background);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}

@@ -1,0 +1,8 @@
+/*
+ * agent-ui 组件样式入口。宿主需要同时把 agent-ui 组件目录加入 Tailwind 的 @source，
+ * 并提供 --color-text-primary 等基础语义变量，完整清单见 README。
+ */
+@import 'katex/dist/katex.min.css';
+@import './styles/theme-defaults.css';
+@import './styles/chat-typography.css';
+@import './styles/hljs-theme.css';

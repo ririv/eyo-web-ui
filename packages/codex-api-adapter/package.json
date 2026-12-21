@@ -1,0 +1,16 @@
+{
+  "name": "@ririv/codex-api-adapter",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "check": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ririv/agent-ui": "*",
+    "@ririv/codex-api": "*"
+  }
+}

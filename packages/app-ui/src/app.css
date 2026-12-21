@@ -1,0 +1,315 @@
+@import 'tailwindcss';
+/* 视口断点由 responsiveTheme 构建插件注入，与 JS 布局判断共用 shared-kit 定义。 */
+@import '../../shared-kit/src/lib/styles/interaction.css';
+@import './lib/styles/chat-layout.css';
+@import './lib/styles/appSelection.css';
+@import './lib/styles/appListLayout.css';
+@import './lib/theme/app-theme-defaults.css';
+@source "../../shared-kit/src";
+@source "../../shared-kit-svelte/src";
+@source "../../agent-ui/src";
+@source "../../sketch-ui/src";
+@source "../../plugin-dictionary/src";
+@source "../../plugin-file-preview/src";
+@source "../../plugin-image-preview/src";
+@plugin "@tailwindcss/typography";
+
+/* 强制 Tailwind v4 的 dark 变体 */
+@variant dark (&:where(.dark, .dark *));
+
+/*
+ * 输入方式变体。屏幕宽度和输入方式没有关系：带触摸屏的笔记本是宽屏但要摸，
+ * 手机接了鼠标是窄屏但能悬停。凡是「这个交互依赖悬停能不能用」的判断都该问
+ * (hover: hover)，不要拿 md: 当替身。
+ */
+@variant can-hover (@media (hover: hover));
+
+/*
+ * app-ui 在原生 WebView 和独立浏览器里都表现为一个完整应用壳：
+ * 根页面不参与浏览器回弹，内容滚动交给各自的滚动区域；移动端点击也不显示
+ * 浏览器默认的半透明高亮。这里不关闭缩放或辅助功能，只收敛壳层行为。
+ */
+html {
+  background: var(--color-bg-primary);
+  overscroll-behavior: none;
+}
+
+/* 主题切换的那一帧让所有表面同帧换色。选中滑块只过渡位置和宽度，不参与颜色过渡。 */
+.theme-switching,
+.theme-switching :where(:not([data-selection-indicator])),
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* 颜色、阴影等主题变量的默认值见 lib/theme/app-theme-defaults.css。 */
+  --glass-surface-background: var(--color-frosted-glass-background);
+  --glass-surface-backdrop-filter: var(--glass-backdrop-filter);
+
+  /* --- App 尺寸与动效 --- */
+  --radius-control: 10px;
+  --radius-list-row: 12px;
+  --radius-card: 18px;
+  --menu-inset: 0.25rem;
+  --radius-menu: 12px;
+  --radius-menu-item: max(0px, calc(var(--radius-menu) - var(--menu-inset)));
+  --radius-popover: 16px;
+  --radius-composer: 18px;
+  /* 页面推入转场时上层页面的左缘阴影 */
+  --view-transition-edge-shadow: -12px 0 32px -16px rgba(15, 23, 42, 0.22);
+  --motion-fast: 120ms;
+  --motion-detail-fade: 140ms;
+  --motion-normal: 180ms;
+  --motion-slow: 240ms;
+  --app-scrollbar-size: 4px;
+  /* 宿主上报的底部安全区（导航栏）；默认 0，宿主可见时由 hostIme.ts 写入。 */
+  --app-host-safe-bottom: 0px;
+  --app-host-gesture-left: 0px;
+  --app-safe-area-top: env(safe-area-inset-top, 0px);
+  --app-safe-area-right: env(safe-area-inset-right, 0px);
+  --app-safe-area-left: env(safe-area-inset-left, 0px);
+  /* 统一的底部安全区：取 CSS env() 与宿主上报值的较大者，兼容 Android WebView env() 不可靠的情况。 */
+  --app-safe-area-bottom: max(env(safe-area-inset-bottom, 0px), var(--app-host-safe-bottom, 0px));
+  --app-composer-safe-bottom: var(--app-safe-area-bottom);
+  --app-composer-gap: 0.5rem;
+  --app-ios-window-safe-bottom: var(--app-safe-area-bottom);
+  /* 应用标题栏总高度，包含顶部安全区。 */
+  --app-header-height: calc(3rem + var(--app-safe-area-top));
+  /* 任务胶囊轨道中胶囊行的高度。 */
+  --app-task-track-height: 2rem;
+  --app-task-track-top-gap: 0.5rem;
+  /* 轨道上方的渐隐带高度，让滚动内容在没入轨道前逐渐淡出。 */
+  --app-task-track-fade: 1.5rem;
+  /* 输入栏上方一行浮动控件的占位，和任务轨道实际位置无关。 */
+  --app-composer-accessory-reserve: calc(var(--app-task-track-height) + var(--app-task-track-fade));
+
+  /* 桥接逻辑：让所有底层组件使用的 --accent 自动指向系统主题色 */
+  --accent: var(--color-accent);
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+.dark {
+  /* 深色下阴影不明显，叠一道极淡的光边 */
+  --view-transition-edge-shadow:
+    -1px 0 0 rgba(255, 255, 255, 0.06), -12px 0 32px -16px rgba(0, 0, 0, 0.7);
+}
+
+@theme {
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-tertiary: var(--color-bg-tertiary);
+  --color-main-content-background: var(--color-main-content-background);
+  --color-border-primary: var(--color-border-primary);
+  --color-surface-base: var(--color-surface-base);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-glass: var(--color-surface-glass);
+  --color-surface-translucent: var(--color-surface-translucent);
+  --color-user-message-background: var(--color-user-message-background);
+  --color-composer-text: var(--color-composer-text);
+  --color-surface-input: var(--color-surface-input);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-surface-active: var(--color-surface-active);
+  --color-surface-selected: var(--color-surface-selected);
+  --color-surface-inset: var(--color-surface-inset);
+  --color-control-indicator: var(--color-control-indicator);
+  --color-switch-track: var(--color-switch-track);
+  --color-switch-thumb: var(--color-switch-thumb);
+  --color-slider-thumb: var(--color-slider-thumb);
+  --color-scrim: var(--color-scrim);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-faint: var(--color-text-faint);
+  --color-input-text: var(--color-input-text);
+  --color-input-placeholder: var(--color-input-placeholder);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-popover: var(--color-border-popover);
+  --color-border-strong: var(--color-border-strong);
+  --color-focus-ring: var(--color-focus-ring);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-primary-button-foreground: var(--color-primary-button-foreground);
+  --color-danger: var(--color-danger);
+  --color-warning: var(--color-warning);
+  --color-success: var(--color-success);
+  --color-info: var(--color-info);
+  --radius-control: var(--radius-control);
+  --radius-list-row: var(--radius-list-row);
+  --radius-card: var(--radius-card);
+  --radius-menu: var(--radius-menu);
+  --radius-menu-item: var(--radius-menu-item);
+  --radius-popover: var(--radius-popover);
+  --radius-composer: var(--radius-composer);
+  --shadow-app-control: var(--shadow-app-control);
+  --shadow-app-popover: var(--shadow-app-popover);
+  --shadow-app-sheet: var(--shadow-app-sheet);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  @apply bg-bg-primary text-text-primary;
+}
+
+/* 停靠键盘由 iOS 宿主报告；根文档不为焦点产生可滚动区域。 */
+html[data-ios-docked-keyboard-host],
+html[data-ios-docked-keyboard-host] body {
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: clip;
+}
+
+@property --app-ios-keyboard-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --app-ios-keyboard-height {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+.app-ui-shell {
+  min-height: 0;
+  overscroll-behavior: none;
+}
+
+/* 整页转场只动画位移、裁切和后景透明度；固定层样式不进入关键帧。 */
+[data-shell-motion-layer^="enter-"] {
+  position: relative;
+}
+
+[data-shell-motion-layer^="leave-"] {
+  position: absolute;
+  inset: 0;
+}
+
+[data-shell-motion-layer$="-front"] {
+  z-index: 2;
+  box-shadow: var(--view-transition-edge-shadow, none);
+}
+
+[data-shell-motion-layer$="-back"] {
+  z-index: 1;
+}
+
+[data-back-swipe-layer="back"] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  translate: -100% 0;
+  will-change: translate;
+}
+
+[data-back-swipe-content] {
+  display: flex;
+  flex: 1;
+  flex-direction: inherit;
+  min-width: 0;
+  min-height: 0;
+  translate: 100% 0;
+  will-change: translate;
+}
+
+[data-back-swipe-layer="front"] {
+  z-index: 2;
+  will-change: translate;
+  box-shadow: var(--view-transition-edge-shadow, none);
+}
+
+[data-back-swipe-material] {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  will-change: translate;
+}
+
+[data-back-swipe-material] > [data-navigation-page-material] {
+  will-change: translate;
+}
+
+/* 键盘进场前就给贴底输入栏分配合成层，避免首帧再创建带毛玻璃的图层。 */
+[data-ios-docked-keyboard-host] [data-keyboard-shift="bottom"]:has(.pb-composer-safe) {
+  will-change: transform;
+}
+
+/* 系统键盘挡住未避让的外壳；只有聊天内容改变可用高度。 */
+.app-ui-shell[data-ios-keyboard-viewport] {
+  min-block-size: var(--app-ios-unoccluded-height);
+  max-block-size: var(--app-ios-unoccluded-height);
+}
+
+.app-ui-shell[data-ios-keyboard-viewport] .app-keyboard-content {
+  block-size: var(--app-ios-keyboard-height);
+  align-self: start;
+}
+
+/* 输入框固定在当前根壳底部，只预留安全区；键盘高度不在这里处理。 */
+.pb-composer-safe {
+  padding-bottom: calc(var(--app-composer-safe-bottom) + var(--app-composer-gap));
+}
+
+/* 统一的滚动条 */
+::-webkit-scrollbar {
+  width: var(--app-scrollbar-size);
+  height: var(--app-scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 999px;
+}
+
+@media (hover: hover) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-scrollbar-thumb-hover);
+  }
+}
+
+/* ==========================================================================
+   Links & Underline Typography Overrides
+   ========================================================================== */
+
+/* 1. Global anchor tag styling: remove underline, use accent color */
+a {
+  text-decoration: none;
+  color: var(--color-accent);
+  transition: color var(--motion-fast) ease;
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: var(--color-accent-hover);
+    text-decoration: none;
+  }
+}
+
+/* 2. Ensure explicit underlines on <u> tags or elements with .underline class are preserved */
+u,
+.underline {
+  text-decoration: underline !important;
+}

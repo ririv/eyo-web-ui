@@ -1,0 +1,51 @@
+/* 独立演示页共用的控件和内容配色；应用宿主由主题运行时提供。 */
+@theme {
+  --color-surface-base: #ffffff;
+  --color-surface-muted: #f7f7f8;
+  --color-surface-raised: rgba(255, 255, 255, 0.9);
+  --color-surface-glass: rgba(255, 255, 255, 0.66);
+  --color-surface-translucent: rgb(243 243 245 / 0.65);
+  --color-surface-input: rgba(255, 255, 255, 0.94);
+  --color-surface-hover: rgba(15, 23, 42, 0.038);
+  --color-surface-active: rgba(15, 23, 42, 0.055);
+  --color-surface-selected: rgba(15, 23, 42, 0.05);
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-tertiary: #657083;
+  --color-text-muted: #8a94a6;
+  --color-border-subtle: rgba(15, 23, 42, 0.075);
+  --color-border-strong: rgba(15, 23, 42, 0.14);
+  --color-border-popover: rgba(15, 23, 42, 0.075);
+  --color-surface-inset: rgba(0, 0, 0, 0.03);
+  --color-control-indicator: #ffffff;
+  --color-switch-track: #d1d5dc;
+  --color-switch-thumb: #ffffff;
+  --color-input-text: var(--color-text-primary);
+  --color-input-placeholder: var(--color-text-muted);
+  --color-text-faint: color-mix(in srgb, var(--color-text-muted) 50%, transparent);
+  --color-focus-ring: rgba(37, 99, 235, 0.28);
+}
+
+.dark {
+  --color-surface-base: #121212;
+  --color-surface-muted: #222328;
+  --color-surface-raised: rgba(32, 33, 38, 0.92);
+  --color-surface-glass: rgba(30, 31, 36, 0.7);
+  --color-surface-translucent: rgb(42 43 50 / 0.65);
+  --color-surface-input: rgba(34, 35, 40, 0.94);
+  --color-surface-hover: rgba(255, 255, 255, 0.05);
+  --color-surface-active: rgba(255, 255, 255, 0.075);
+  --color-surface-selected: rgba(255, 255, 255, 0.065);
+  --color-text-primary: #f3f4f6;
+  --color-text-secondary: #c8ced8;
+  --color-text-tertiary: #adb5c2;
+  --color-text-muted: #8e98a8;
+  --color-border-subtle: rgba(255, 255, 255, 0.09);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-border-popover: rgba(255, 255, 255, 0.06);
+  --color-surface-inset: rgba(255, 255, 255, 0.04);
+  --color-control-indicator: rgba(255, 255, 255, 0.1);
+  --color-switch-track: #4a5565;
+  --color-switch-thumb: #000000;
+  --color-focus-ring: rgba(96, 165, 250, 0.32);
+}
